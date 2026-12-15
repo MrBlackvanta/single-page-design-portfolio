@@ -78,6 +78,22 @@
     var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+@utility v-container {
+  @apply mx-auto w-full max-w-297 px-4 md:px-9.75;
+}
+
+@utility v-btn {
+  @apply inline-grid h-11 w-44 shrink-0 place-items-center rounded-full text-button-sm motion-safe:transition-[color,background-color] motion-safe:duration-200 motion-safe:ease-out md:h-14 md:w-57 md:text-button;
+}
+
+@utility v-btn-ink {
+  @apply bg-ink text-cream hover:bg-violet;
+}
+
+@utility v-btn-coral {
+  @apply bg-coral text-ink hover:bg-orange;
+}
+
 @layer base {
   html {
     overflow-y: scroll;
