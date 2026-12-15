@@ -6,6 +6,8 @@ import { nearestIndex, wrapIndex } from "@/lib";
 import { useEffect, useId, useRef, useState } from "react";
 
 const SETTLE_DELAY = 100;
+const COPIES = 3;
+const HOME_COPY = 1;
 
 const arrows = [
   {
@@ -29,6 +31,15 @@ type WorkCarouselProps = {
   initialIndex: number;
 };
 
+type PendingScroll = {
+  index: number;
+  from: number;
+};
+
+function homeIndex(index: number, count: number) {
+  return HOME_COPY * count + wrapIndex(index, count);
+}
+
 function slideCentres(list: HTMLElement) {
   return Array.from(
     list.querySelectorAll("li"),
@@ -37,7 +48,8 @@ function slideCentres(list: HTMLElement) {
 }
 
 function scrollLeftFor(list: HTMLElement, index: number) {
-  return slideCentres(list)[index] - list.clientWidth / 2;
+  const centred = slideCentres(list)[index] - list.clientWidth / 2;
+  return Math.min(Math.max(centred, 0), list.scrollWidth - list.clientWidth);
 }
 
 function centredIndex(list: HTMLElement) {
@@ -47,36 +59,65 @@ function centredIndex(list: HTMLElement) {
   );
 }
 
+function restsOnSlide(list: HTMLElement) {
+  return (
+    Math.abs(list.scrollLeft - scrollLeftFor(list, centredIndex(list))) < 1
+  );
+}
+
+function isStillScrolling(list: HTMLElement, pending: PendingScroll | null) {
+  if (!pending) return false;
+  return list.scrollLeft === pending.from || !restsOnSlide(list);
+}
+
 export default function WorkCarousel({
   projects,
   initialIndex,
 }: WorkCarouselProps) {
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
-  const targetRef = useRef<number | null>(null);
+  const pendingRef = useRef<PendingScroll | null>(null);
   const shownRef = useRef(initialIndex);
   const settleTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [announcement, setAnnouncement] = useState("");
+  const slideCount = COPIES * projects.length;
 
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
     list.scrollTo({
-      left: scrollLeftFor(list, initialIndex),
+      left: scrollLeftFor(list, homeIndex(initialIndex, projects.length)),
       behavior: "instant",
     });
-  }, [initialIndex]);
+  }, [initialIndex, projects.length]);
+
+  function parkOnHomeCopy(list: HTMLElement, index: number) {
+    const home = homeIndex(index, projects.length);
+    if (home === index) return;
+    list.scrollTo({
+      left:
+        list.scrollLeft +
+        scrollLeftFor(list, home) -
+        scrollLeftFor(list, index),
+      behavior: "instant",
+    });
+  }
+
+  function announce(project: number) {
+    if (project === shownRef.current) return;
+    shownRef.current = project;
+    setAnnouncement(
+      `Project ${project + 1} of ${projects.length}: ${projects[project].alt}`,
+    );
+  }
 
   function settle() {
     const list = listRef.current;
-    if (!list) return;
-    targetRef.current = null;
+    if (!list || isStillScrolling(list, pendingRef.current)) return;
+    pendingRef.current = null;
     const index = centredIndex(list);
-    if (index === shownRef.current) return;
-    shownRef.current = index;
-    setAnnouncement(
-      `Project ${index + 1} of ${projects.length}: ${projects[index].alt}`,
-    );
+    parkOnHomeCopy(list, index);
+    announce(wrapIndex(index, projects.length));
   }
 
   function settleWithoutScrollEnd() {
@@ -88,9 +129,9 @@ export default function WorkCarousel({
   function go(direction: -1 | 1) {
     const list = listRef.current;
     if (!list) return;
-    const from = targetRef.current ?? centredIndex(list);
-    const to = wrapIndex(from + direction, projects.length);
-    targetRef.current = to;
+    const to = (pendingRef.current?.index ?? centredIndex(list)) + direction;
+    if (to < 0 || to >= slideCount) return;
+    pendingRef.current = { index: to, from: list.scrollLeft };
     list.scrollTo({ left: scrollLeftFor(list, to) });
   }
 
@@ -103,21 +144,27 @@ export default function WorkCarousel({
         tabIndex={0}
         onScroll={settleWithoutScrollEnd}
         onScrollEnd={settle}
-        className="relative mt-8 flex touch-manipulation snap-x snap-mandatory scrollbar-none gap-3.75 overflow-x-auto overscroll-x-contain px-[calc(50%-8.4375rem)] motion-safe:scroll-smooth md:mt-14 md:gap-7.5 md:px-[calc(50%-16.875rem)]"
+        className="relative mt-8 flex touch-manipulation snap-x snap-mandatory scrollbar-none gap-3.75 overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth md:mt-14 md:gap-7.5"
       >
-        {projects.map(({ src, width, height, alt }) => (
-          <li key={src} className="shrink-0 snap-center">
-            <img
-              src={src}
-              width={width}
-              height={height}
-              alt={alt}
-              loading="lazy"
-              decoding="async"
-              className="w-67.5 rounded-panel md:w-135"
-            />
-          </li>
-        ))}
+        {Array.from({ length: COPIES }, (_, copy) =>
+          projects.map(({ src, width, height, alt }) => (
+            <li
+              key={`${copy}-${src}`}
+              aria-hidden={copy !== HOME_COPY || undefined}
+              className="shrink-0 snap-center"
+            >
+              <img
+                src={src}
+                width={width}
+                height={height}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                className="w-67.5 rounded-panel md:w-135"
+              />
+            </li>
+          )),
+        )}
       </ul>
       <div className="mt-8 flex justify-center gap-4 md:mt-14">
         {arrows.map(({ direction, label, Icon, nudge }) => (
