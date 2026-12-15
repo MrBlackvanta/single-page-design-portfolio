@@ -1,4 +1,4 @@
-import { About, Hero, MyWork } from "@/views/home";
+import { About, BookACall, Hero, MyWork } from "@/views/home";
 
 export default function Home() {
   return (
@@ -6,6 +6,7 @@ export default function Home() {
       <Hero />
       <About />
       <MyWork />
+      <BookACall />
     </main>
   );
 }

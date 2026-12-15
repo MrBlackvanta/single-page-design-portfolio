@@ -1,5 +1,6 @@
 import portrait2x from "@/assets/image-amir-2x.webp";
 import portrait from "@/assets/image-amir.webp";
+import { BOOKING_ID } from "@/data";
 
 export default function About() {
   return (
@@ -30,7 +31,7 @@ export default function About() {
           designed everything from brand illustrations to complete mobile apps.
           I’m also handy with a camera!
         </p>
-        <a href="#book-a-call" className="mt-6 v-btn v-btn-coral lg:mt-8">
+        <a href={`#${BOOKING_ID}`} className="mt-6 v-btn v-btn-coral lg:mt-8">
           Free Consultation
         </a>
       </div>
