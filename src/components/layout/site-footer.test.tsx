@@ -13,12 +13,12 @@ describe("SiteFooter", () => {
     ).toBeInTheDocument();
   });
 
-  it("sends its call to action to the booking section", () => {
+  it("sends its call to action to the home page's booking section from any route", () => {
     render(<SiteFooter />);
 
     expect(
       screen.getByRole("link", { name: "Free Consultation" }),
-    ).toHaveAttribute("href", "#book-a-call");
+    ).toHaveAttribute("href", "/#book-a-call");
   });
 
   it("ends with the signature", () => {

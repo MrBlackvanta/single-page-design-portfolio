@@ -13,12 +13,12 @@ describe("SiteHeader", () => {
     ).toBeInTheDocument();
   });
 
-  it("sends the call to action to the booking section", () => {
+  it("sends the call to action to the home page's booking section from any route", () => {
     render(<SiteHeader />);
 
     expect(
       screen.getByRole("link", { name: "Free Consultation" }),
-    ).toHaveAttribute("href", "#book-a-call");
+    ).toHaveAttribute("href", "/#book-a-call");
   });
 
   it("keeps the logo out of the tab order, since a one-page site has nowhere to send it", () => {
