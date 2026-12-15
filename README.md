@@ -1,4 +1,4 @@
-# Amy
+# Amir
 
 My solution to the [Single-page design portfolio](https://www.frontendmentor.io/challenges/singlepage-design-portfolio-2MMhyhfKVo) challenge on Frontend Mentor.
 

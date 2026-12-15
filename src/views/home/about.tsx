@@ -1,5 +1,5 @@
-import portrait2x from "@/assets/image-amy-2x.webp";
-import portrait from "@/assets/image-amy.webp";
+import portrait2x from "@/assets/image-amir-2x.webp";
+import portrait from "@/assets/image-amir.webp";
 
 export default function About() {
   return (
@@ -13,7 +13,7 @@ export default function About() {
         sizes="(min-width: 64rem) 445px, (min-width: 48rem) 364px, 300px"
         width={portrait.width}
         height={portrait.height}
-        alt="Amy smiling, framed by a teal circle and geometric shapes"
+        alt="Amir smiling with his arms crossed, framed by a teal circle and geometric shapes"
         loading="lazy"
         decoding="async"
         className="w-75 md:-ml-20.75 md:w-91 md:max-w-none lg:ml-0 lg:w-111.25"
@@ -23,7 +23,7 @@ export default function About() {
           id="about-title"
           className="text-heading-sm text-ink md:text-heading-md lg:text-heading"
         >
-          I’m Amy, and I’d love to work on your next project
+          I’m Amir, and I’d love to work on your next project
         </h2>
         <p className="mt-6 text-body-sm md:text-body lg:mt-8.5">
           I love working with others to create beautiful design solutions. I’ve

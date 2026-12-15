@@ -9,7 +9,7 @@ describe("SiteHeader", () => {
     const banner = screen.getByRole("banner");
 
     expect(
-      within(banner).getByRole("img", { name: "Amy" }),
+      within(banner).getByRole("img", { name: "Amir" }),
     ).toBeInTheDocument();
   });
 

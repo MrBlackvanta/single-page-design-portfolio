@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach } from "vite-plus/test";
 
+Element.prototype.scrollTo = function scrollTo() {};
+
 beforeEach(() => installMatchMedia());
 
 afterEach(cleanup);

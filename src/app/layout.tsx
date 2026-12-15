@@ -18,7 +18,7 @@ const shareImage = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Amy's logo above the line Design solutions made easy, beside her grid of six design services.",
+  alt: "Amir's logo above the line Design solutions made easy, beside his grid of six design services.",
 };
 
 export const metadata: Metadata = {

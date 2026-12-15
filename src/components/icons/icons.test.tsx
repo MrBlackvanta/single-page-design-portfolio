@@ -6,7 +6,7 @@ describe("Logo", () => {
   it("is an image named after the brand", () => {
     render(<Logo />);
 
-    expect(screen.getByRole("img", { name: "Amy" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Amir" })).toBeInTheDocument();
   });
 
   it("paints its tile in the brand ink rather than inheriting the grey body text", () => {

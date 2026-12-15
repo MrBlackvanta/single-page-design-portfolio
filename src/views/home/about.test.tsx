@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import About from "./about";
 
-const title = "I’m Amy, and I’d love to work on your next project";
+const title = "I’m Amir, and I’d love to work on your next project";
 
 function webpCanvasSize(file: string) {
   const bytes = readFileSync(join(import.meta.dirname, "../../assets", file));
@@ -33,7 +33,7 @@ describe("About", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Amy smiling, framed by a teal circle and geometric shapes",
+        name: "Amir smiling with his arms crossed, framed by a teal circle and geometric shapes",
       }),
     ).toBeInTheDocument();
   });
@@ -47,8 +47,8 @@ describe("About", () => {
   });
 
   it("offers a 2x portrait that is exactly double the 1x, so the density is honest", () => {
-    const single = webpCanvasSize("image-amy.webp");
-    const double = webpCanvasSize("image-amy-2x.webp");
+    const single = webpCanvasSize("image-amir.webp");
+    const double = webpCanvasSize("image-amir-2x.webp");
 
     expect(double).toEqual({
       width: single.width * 2,
