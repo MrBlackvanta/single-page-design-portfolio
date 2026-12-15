@@ -12,7 +12,7 @@ export default function Logo(props: SVGProps<SVGSVGElement>) {
       aria-label={SITE_NAME}
       {...props}
     >
-      <path fill="currentColor" d="M0 0h64v64H0z" />
+      <path fill="#030303" d="M0 0h64v64H0z" />
       <circle
         cx="32"
         cy="32"

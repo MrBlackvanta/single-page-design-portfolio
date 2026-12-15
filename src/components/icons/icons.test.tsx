@@ -8,6 +8,12 @@ describe("Logo", () => {
 
     expect(screen.getByRole("img", { name: "Amy" })).toBeInTheDocument();
   });
+
+  it("paints its tile in the brand ink rather than inheriting the grey body text", () => {
+    const { container } = render(<Logo />);
+
+    expect(container.querySelector("path")).toHaveAttribute("fill", "#030303");
+  });
 });
 
 describe.each([

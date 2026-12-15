@@ -1,3 +1,5 @@
+import Services from "./services";
+
 export default function Hero() {
   return (
     <section
@@ -14,6 +16,7 @@ export default function Hero() {
         With over ten years of experience in various design disciplines, I’m
         your one-stop shop for your design needs.
       </p>
+      <Services />
     </section>
   );
 }
