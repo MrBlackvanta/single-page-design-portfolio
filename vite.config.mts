@@ -35,6 +35,15 @@ export default defineConfig({
         files: ["src/components/icons/logo.tsx"],
         rules: { "jsx-a11y/prefer-tag-over-role": "off" },
       },
+      {
+        files: ["src/views/home/work-carousel.tsx"],
+        rules: {
+          "jsx-a11y/no-noninteractive-tabindex": [
+            "error",
+            { tags: ["ul"], roles: ["tabpanel"] },
+          ],
+        },
+      },
     ],
   }),
 });

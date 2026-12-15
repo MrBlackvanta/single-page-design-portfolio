@@ -92,6 +92,12 @@ describe("WorkCarousel", () => {
     ).toEqual(projects.map(({ alt }) => alt));
   });
 
+  it("lets the keyboard reach the track, so arrow keys scroll it in every browser", () => {
+    const { list } = renderCarousel();
+
+    expect(list).toHaveAttribute("tabindex", "0");
+  });
+
   it("points both arrows at the list they scroll", () => {
     const { list } = renderCarousel();
 

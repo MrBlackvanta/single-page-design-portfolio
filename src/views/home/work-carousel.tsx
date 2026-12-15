@@ -100,6 +100,7 @@ export default function WorkCarousel({
         id={listId}
         ref={listRef}
         aria-label="Projects"
+        tabIndex={0}
         onScroll={settleWithoutScrollEnd}
         onScrollEnd={settle}
         className="relative mt-8 flex touch-manipulation snap-x snap-mandatory scrollbar-none gap-3.75 overflow-x-auto overscroll-x-contain px-[calc(50%-8.4375rem)] motion-safe:scroll-smooth md:mt-14 md:gap-7.5 md:px-[calc(50%-16.875rem)]"
